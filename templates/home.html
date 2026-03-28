@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Radha Krishna Bhakti</title>
+    <p class="tagline">✨ Keep chanting, stay peaceful ✨</p>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+       body {
+    background: url("{% static 'music/krishna.jpg' %}") no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', sans-serif;
+}
+.tagline {
+    text-align: center;
+    color: #ffffff;              /* white text */
+    font-size: 18px;
+    margin-top: 10px;
+    
+    text-shadow: 
+        0 0 5px black,
+        0 0 10px black;         /* strong shadow */
+
+    font-weight: 500;
+}
+ .title {
+    font-size: 50px;
+    font-weight: bold;
+    color: #ff9933;   /* orange */
+
+    margin-top: 80px;
+    text-align: center;
+
+    text-shadow: 
+        0 0 10px rgba(0,0,0,0.8),
+        0 0 20px rgba(0,0,0,0.6);
+}
+
+       .card-box {
+    background: rgba(0, 0, 0, 0.25);   /* transparent dark */
+    backdrop-filter: blur(6px);        /* very light blur */
+    -webkit-backdrop-filter: blur(6px);
+
+    border-radius: 20px;
+    padding: 40px;
+    width: 50%;
+    margin: auto;
+    margin-top: 40px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+}
+        
+
+    .count {
+    font-size: 30px;
+    color: white;
+    font-weight: bold;
+}
+
+      
+.jap-btn {
+    background: rgba(255, 120, 50, 0.9);
+    color: white;
+    font-size: 18px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 25px;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.jap-btn:hover {
+    background: rgba(255, 90, 20, 1);
+    transform: scale(1.05);
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="text-center">
+
+    <div class="title">Radhe Radhe 💛</div>
+
+    <div class="card-box">
+        <h2 id="count" class="count">Jap Count: 0</h2>
+
+        <button class="jap-btn" onclick="increaseCount()">
+            🙏 Jap karo
+        </button>
+    </div>
+
+</div>
+
+<!-- 🎵 MUSIC -->
+<audio id="music1">
+    <source src="{% static 'music/Main_Haara_bhakti.mp3' %}" type="audio/mpeg">
+</audio>
+
+<audio id="music2">
+    <source src="{% static 'music/Main_Haara.mp3' %}" type="audio/mpeg">
+</audio>
+<script>
+let count = 0;
+let music1, music2;
+
+window.onload = function() {
+    music1 = document.getElementById("music1");
+    music2 = document.getElementById("music2");
+
+    // Jab music1 khatam ho → music2 chale
+    music1.onended = function() {
+        music2.currentTime = 0;
+        music2.play();
+    };
+
+    // Jab music2 khatam ho → music1 chale (loop)
+    music2.onended = function() {
+        music1.currentTime = 0;
+        music1.play();
+    };
+};
+
+function increaseCount() {
+    count++;
+    document.getElementById("count").innerText = "Jap Count: " + count;
+
+    // First click pe start
+    if (music1.paused && music2.paused) {
+        music1.play().catch(err => console.log(err));
+    }
+}
+</script>
+</body>
+</html>
